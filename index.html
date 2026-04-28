@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praias "Sabubo e Olga" - Pedidos</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --primary-light: #3b82f6;
+            --success-color: #16a34a;
+            --danger-color: #dc2626;
+            --warning-color: #f59e0b;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: #1e293b;
+        }
+
+        /* ===== NAVBAR - MOBILE FIRST ===== */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1e40af 100%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 0.75rem 0;
+        }
+
+        /* Search input wrapper */
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-wrapper .form-control {
+            padding-right: 2.5rem;
+        }
+
+        .search-clear-btn {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            font-size: 1.2rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+        }
+
+        .search-clear-btn:hover {
+            color: #1e293b;
+        }
+
+        .search-clear-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        /* ===== FLOATING CART ===== */
+        .floating-cart {
+            position: fixed;
+            bottom: 2rem;
+            right: 1rem;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(30, 58, 138, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .floating-cart:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.5);
+        }
+
+        .floating-cart:active {
+            transform: scale(0.95);
+        }
+
+        .floating-cart i {
+            font-size: 1.8rem;
+            margin-right: 0.25rem;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger-color);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 2px solid white;
+        }
+
+        .floating-cart.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.8);
+        }
+
+        @media (min-width: 768px) {
+            .floating-cart {
+                width: 70px;
+                height: 70px;
+                bottom: 2.5rem;
+                right: 2rem;
+            }
+
+            .floating-cart i {
+                font-size: 2rem;
+            }
+        }
+
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0;
+        }
+
+        .navbar-brand i {
+            font-size: 1.5rem;
+        }
+
+        /* Navbar controls - Mobile: stacked */
+        .navbar-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 100%;
+            margin-top: 0.75rem;
+        }
+
+        .navbar .form-control, 
+        .navbar .form-select {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 0.75rem;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .navbar .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        /* Desktop: inline */
+        @media (min-width: 768px) {
+            .navbar-controls {
+                flex-direction: row;
+                width: auto;
+                margin-top: 0;
+                gap: 0.75rem;
+                max-width: 500px;
+            }
+
+            .navbar .form-control, 
+            .navbar .form-select {
+                width: auto;
+                flex: 1;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .main-container {
+            padding: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .main-container {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* ===== SUMMARY SECTION ===== */
+        .summary-section {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--primary-light);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+        }
+
+        .summary-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .summary-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        .info-badge {
+            display: block;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
+            text-align: center;
+            width: 100%;
+        }
+
+        /* ===== FILTER BUTTONS ===== */
+        .filter-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .filter-buttons {
+                flex-direction: row;
+                gap: 0.75rem;
+            }
+        }
+
+        .filter-btn {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            background: white;
+            color: #475569;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 768px) {
+            .filter-btn {
+                font-size: 1rem;
+            }
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ===== CATEGORY BADGE ===== */
+        .category-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .category-badge {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+                margin-bottom: 1rem;
+                margin-top: 1.5rem;
+            }
+        }
+
+        .category-badge:first-of-type {
+            margin-top: 0;
+        }
+
+
+        /* Melhorias UX */
+        .category-badge {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            user-select: none;
+            transition: background 0.2s;
+        }
+        .category-badge:hover {
+            filter: brightness(1.1);
+        }
+        .category-badge i.chevron {
+            transition: transform 0.3s ease;
+        }
+        .category-badge.collapsed i.chevron {
+            transform: rotate(-90deg);
+        }
+        .category-content {
+            transition: max-height 0.3s ease-out, opacity 0.2s ease;
+            overflow: hidden;
+        }
+        .category-content.collapsed {
+            max-height: 0;
+            opacity: 0;
+            margin-bottom: 0;
+            display: none;
+        }
+        
+        @keyframes pulse-cart {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .pulse {
+            animation: pulse-cart 0.4s ease-in-out;
+        }
+
+        .order-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+        }
+        .order-item-actions .btn-sm {
+            padding: 0.1rem 0.5rem;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+        
+        .clear-all-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            width: 100%;
+        }
+        .clear-all-btn:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        /* ===== PRODUCT CARD ===== */
+        .product-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .product-item {
+                padding: 1rem;
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        .product-item:hover {
+            border-color: var(--primary-light);
+            background-color: #f1f5f9;
+        }
+
+        .view-link-btn {
+            background: none;
+            border: none;
+            color: var(--primary-light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            margin-left: 0.5rem;
+        }
+
+        .view-link-btn:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .product-info-wrapper {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .product-item.selected {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(30, 58, 138, 0.05) 100%);
+            border-color: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .product-name {
+            font-weight: 500;
+            color: #1e293b;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        @media (min-width: 768px) {
+            .product-name {
+                font-size: 0.95rem;
+            }
+        }
+
+        .product-code {
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        @media (min-width: 768px) {
+            .product-code {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ===== QUANTITY CONTROLS ===== */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--light-bg);
+            border-radius: 6px;
+            padding: 0.2rem;
+            flex-shrink: 0;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: white;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            padding: 0;
+        }
+
+        @media (min-width: 768px) {
+            .qty-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 1.1rem;
+            }
+        }
+
+        .qty-btn.minus {
+            background: var(--danger-color);
+        }
+
+        .qty-btn.minus:hover {
+            background: #b91c1c;
+            transform: scale(1.05);
+        }
+
+        .qty-btn.plus {
+            background: var(--success-color);
+        }
+
+        .qty-btn.plus:hover {
+            background: #15803d;
+            transform: scale(1.05);
+        }
+
+        .qty-display {
+            min-width: 35px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .qty-display {
+                min-width: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar-section {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .sidebar-section h5 {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .sidebar-section h5 {
+                font-size: 1.1rem;
+            }
+        }
+
+        .sidebar-section label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #475569;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            .sidebar-section label {
+                font-size: 0.9rem;
+            }
+        }
+
+        .sidebar-section select,
+        .sidebar-section textarea {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .sidebar-section textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        @media (min-width: 768px) {
+            .sidebar-section textarea {
+                min-height: 80px;
+            }
+        }
+
+        /* ===== ORDER REVIEW SECTION ===== */
+        .order-review-section {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            border: 2px solid var(--success-color);
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .order-review-section {
+                padding: 1.5rem;
+                margin-top: 2rem;
+            }
+        }
+
+        .order-review-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--success-color);
+        }
+
+        @media (min-width: 768px) {
+            .order-review-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        .order-item {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            .order-item {
+                padding: 0.75rem 0;
+                font-size: 0.9rem;
+            }
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-code {
+            font-weight: 600;
+            color: var(--primary-color);
+            min-width: 60px;
+        }
+
+        @media (min-width: 768px) {
+            .order-item-code {
+                min-width: 80px;
+            }
+        }
+
+        .order-item-desc {
+            flex: 1;
+            margin: 0 0.5rem;
+            min-width: 0;
+            word-break: break-word;
+        }
+
+        @media (min-width: 768px) {
+            .order-item-desc {
+                margin: 0 1rem;
+            }
+        }
+
+        .order-item-qty {
+            font-weight: 700;
+            color: var(--success-color);
+            min-width: 50px;
+            text-align: right;
+        }
+
+        @media (min-width: 768px) {
+            .order-item-qty {
+                min-width: 60px;
+            }
+        }
+
+        .order-summary {
+            background: var(--light-bg);
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .order-summary {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .action-buttons {
+                flex-direction: row;
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .action-btn {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+
+        .btn-clear {
+            background: #64748b;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #475569;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(71, 85, 105, 0.3);
+        }
+
+        .btn-send {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-send:hover {
+            background: #15803d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #94a3b8;
+        }
+
+        @media (min-width: 768px) {
+            .empty-state {
+                padding: 3rem 1rem;
+            }
+        }
+
+        .empty-state i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+
+        @media (min-width: 768px) {
+            .empty-state i {
+                font-size: 3rem;
+            }
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast-notification {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            border-left: 4px solid var(--success-color);
+            padding: 1rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1050;
+            animation: slideIn 0.3s ease;
+            font-size: 0.9rem;
+            max-width: 90vw;
+        }
+
+        @media (min-width: 768px) {
+            .toast-notification {
+                max-width: 400px;
+                font-size: 1rem;
+            }
+        }
+
+        .toast-notification.error {
+            border-left-color: var(--danger-color);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+
+        /* Upgrades: Nome do Comprador e Modal */
+        .buyer-section {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .buyer-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        .buyer-section input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        .buyer-section input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+        .buyer-section input.error {
+            border-color: var(--danger-color);
+            background-color: #fef2f2;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+        .modal-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        .modal-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .modal-option {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .modal-option.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+        .delivery-notes-area {
+            display: none;
+            margin-top: 1rem;
+        }
+        .delivery-notes-area textarea {
+            width: 100%;
+            height: 100px;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            resize: none;
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid px-2 px-md-3">
+            <span class="navbar-brand">
+                <i class="bi bi-bag-check"></i>
+                <span>Praias</span>
+            </span>
+            <div class="navbar-controls">
+                <select id="loja" class="form-select form-select-sm">
+                    <option value="">Selecione a loja</option>
+                </select>
+                <div class="search-wrapper">
+                    <input type="text" id="busca" class="form-control form-control-sm" placeholder="Buscar...">
+                    <button class="search-clear-btn" id="btnLimparBusca" onclick="limparBusca()" style="display: none;" title="Limpar busca">
+                        <i class="bi bi-x-circle-fill"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid main-container">
+        <div class="row">
+            <!-- Sidebar (Mobile: full width, Desktop: 3 cols) -->
+            <div class="col-12 col-md-12 col-lg-3 mb-4 order-lg-2">
+                <!-- Filters -->
+                <div class="sidebar-section">
+                    <h5><i class="bi bi-funnel"></i> Filtros</h5>
+                    <div class="filter-buttons">
+                        <button id="btnTodos" class="filter-btn active">
+                            <i class="bi bi-list"></i> Todos
+                        </button>
+                        <button id="btnSel" class="filter-btn">
+                            <i class="bi bi-check-circle"></i> Selecionados
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Observations -->
+                <div class="sidebar-section">
+                    <h5><i class="bi bi-chat-dots"></i> Observações</h5>
+                    <label for="extra">Observações ou faltas:</label>
+                    <textarea id="extra" placeholder="Digite aqui..."></textarea>
+                </div>
+            </div>
+
+            <!-- Main Content (Mobile: full width, Desktop: 9 cols) -->
+            <div class="col-12 col-lg-9 order-lg-1">
+                <!-- Products List -->
+                
+                <!-- Buyer Name -->
+                <div class="buyer-section">
+                    <label for="comprador"><i class="bi bi-person-badge"></i> Nome do Comprador (Obrigatório)</label>
+                    <input type="text" id="comprador" placeholder="Digite seu nome completo..." required>
+                </div>
+
+                <div id="lista">
+                    <!-- Products will be inserted here -->
+                </div>
+
+                <!-- Order Review -->
+                <div id="orderReview" style="display: none;">
+                    <div class="order-review-section">
+                        <div class="order-review-title">
+                            <i class="bi bi-box-seam"></i>
+                            <span>Conferência do Pedido</span>
+                        </div>
+                        <div id="painel">
+                            <!-- Order items will be inserted here -->
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-clear" onclick="limpar()">
+                                <i class="bi bi-trash"></i> <span>Limpar</span>
+                            </button>
+                            <button class="action-btn btn-send" onclick="openDeliveryModal()">
+                                <i class="bi bi-whatsapp"></i> <span>Enviar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Cart -->
+    <div class="floating-cart hidden" id="floatingCart" onclick="scrollToReview()">
+        <i class="bi bi-cart-fill"></i>
+        <div class="cart-badge" id="cartBadge">0</div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let produtos = [], lojas = [], qtd = {}, modo = "todos", hold = null, collapsedCats = {};
+
+
+        function toggleCat(catName) {
+            collapsedCats[catName] = !collapsedCats[catName];
+            render();
+            document.getElementById("comprador").addEventListener("input", saveState);
+        }
+
+        function pulseCart() {
+            const cart = document.getElementById("floatingCart");
+            if (!cart) return;
+            cart.classList.remove("pulse");
+            void cart.offsetWidth;
+            cart.classList.add("pulse");
+        }
+
+        function saveState() {
+            localStorage.setItem('praias_cart', JSON.stringify(qtd));
+            localStorage.setItem('praias_buyer', document.getElementById('comprador').value);
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem('praias_cart');
+            if (saved) {
+                try {
+                    qtd = JSON.parse(saved);
+                    document.getElementById('comprador').value = localStorage.getItem('praias_buyer') || '';
+                } catch(e) { console.error(e); }
+            }
+        }
+
+        function limparTudo() {
+            if (confirm("Deseja realmente limpar todo o pedido?")) {
+                qtd = {};
+                saveState();
+                render();
+                showToast("Pedido limpo");
+            }
+        }
+
+        // Initialize
+        async function init() {
+            loadState();
+            try {
+                // Load products
+                produtos = [
+
+//ALUMÍNIO
+{ "categoria": "ALUMÍNIO", "codigo": "45", "descricao": "MARMITA RETA.  (D5) 1.150ML TP.CARTAO C/100", "embalagem": "CX", "link": "https://fbfdistribuidora.com.br/produto/marmita-de-aluminio-retangular-com-tampa-cartao-d5-1150ml-c100-wyda/" },
+{ "categoria": "ALUMÍNIO", "codigo": "1", "descricao": "MARMITA RETA. (D17) 3DIV Y 900ML  TP CAR. C/100", "embalagem": "CX", "link": "https://fbfdistribuidora.com.br/produto/marmita-de-aluminio-retangular-com-tampa-cartao-d17-com-3-div-em-y-900ml-c100-wyda/" },
+{ "categoria": "ALUMÍNIO", "codigo": "51", "descricao": "MARMITA RETA. (D6) 500ML TP.CARTAO  C/100", "embalagem": "CX", "link": "https://fbfdistribuidora.com.br/produto/marmita-de-aluminio-retangular-com-tampa-cartao-d6-500ml-c100-wyda/" },
+{ "categoria": "ALUMÍNIO", "codigo": "72", "descricao": "MARMITA RETA. (D7) 750ML TP.CARTAO C/100", "embalagem": "CX", "link": "https://fbfdistribuidora.com.br/produto/marmita-de-aluminio-retangular-com-tampa-cartao-d7-750ml-c100-wyda/" },
+{ "categoria": "ALUMÍNIO", "codigo": "47", "descricao": "MARMITA RETA. (D8) 1.500ML TP.CARTAO C/100", "embalagem": "CX", "link": "https://fbfdistribuidora.com.br/produto/marmita-de-aluminio-retangular-com-tampa-cartao-d8-1500ml-c100-wyda/" },
+{ "categoria": "ALUMÍNIO", "codigo": "60", "descricao": "ROLO DE ALUMINIO R45CMX65MTS WYDA UND", "embalagem": "RL", "link": "https://fbfdistribuidora.com.br/produto/rolo-de-aluminio-45cmx65metros-unidade-wyda/" },
+
+//ROLOS PLÁSTICO
+{ "categoria": "ROLOS PLÁSTICO", "codigo": "20", "descricao": "BOBINA PICOTADA AD 20X30X0,003 (SL) KG", "embalagem": "RL", "link": null },
+{ "categoria": "ROLOS PLÁSTICO", "codigo": "22", "descricao": "BOBINA PICOTADA AD 25X35X0,003 (SL) KG", "embalagem": "RL", "link": null },
+{ "categoria": "ROLOS PLÁSTICO", "codigo": "18", "descricao": "BOBINA PICOTADA AD 40X60X0,003 (SF) KG", "embalagem": "RL", "link": null },
+{ "categoria": "ROLOS PLÁSTICO", "codigo": "299", "descricao": "BOBINA PVC 38CMX9X680MTS - GUARUFILM", "embalagem": "RL", "link": "https://fbfdistribuidora.com.br/produto/bobina-pvc-38cmx680mts-guarufilm/" },
+{ "categoria": "ROLOS PLÁSTICO", "codigo": "222", "descricao": "SACO AMOSTRA TARJA 12X25X0,6 1,5KG (850)", "embalagem": "PCT", "link": null },
+{ "categoria": "ROLOS PLÁSTICO", "codigo": "2", "descricao": "SACO PLASTICO TALHER 6X24 C/1.000", "embalagem": "PCT", "link": null },
+
+//POTES E COPOS
+{ "categoria": "POTES E COPOS", "codigo": "100", "descricao": "COPO 180ML TR. ESTRIADO TOTAL C/100", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/copo-180ml-ps-transparente-estriado-c100-totalplast/" },
+{ "categoria": "POTES E COPOS", "codigo": "189", "descricao": "COPO 300ML TRANSP. COPAZA LISO C/100", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/copo-300ml-transparente-ps-liso-c100-copaza/" },
+{ "categoria": "POTES E COPOS", "codigo": "221", "descricao": "COPO 400ML TRANSP. COPAZA LISO C/100", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/copo-400ml-transparente-ps-liso-c50-copaza/" },
+{ "categoria": "POTES E COPOS", "codigo": "210", "descricao": "COPO 50ML TRANSP. COPAZA EST. C/100", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/copo-50ml-transparente-ps-estriado-c100-copaza/" },
+{ "categoria": "POTES E COPOS", "codigo": "358", "descricao": "G310SF - 200ML KIT PT/TP RED PP GALVA C/25", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/g310sf-200ml-kit-pote-e-tampa-redondo-pp-c25-galvanotek/" },
+{ "categoria": "POTES E COPOS", "codigo": "393", "descricao": "G310SF - 350ML KIT PT/TP RED. PP GALVA C/25", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/g310sf-350ml-kit-pote-e-tampa-redondo-pp-c25-galvanotek/" },
+{ "categoria": "POTES E COPOS", "codigo": "350", "descricao": "G312SF - 500ML KIT PT/TP RED. PP GALVA C/25", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/g312sf-500ml-kit-pote-e-tampa-redondo-pp-c25-galvanotek/" },
+{ "categoria": "POTES E COPOS", "codigo": "361", "descricao": "G315SF - 1000ML KIT PT/TP RED. PP GALVA C/20", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/g315sf-1000ml-kit-pote-e-tampa-redondo-pp-c20-galvanotek/" },
+{ "categoria": "POTES E COPOS", "codigo": "843", "descricao": "G315SF - 1500ML KIT PT/TP RED. PP GALVA C/20", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/g315sf-1500ml-kit-pote-e-tampa-redondo-pp-c20-galvanotek/" },
+{ "categoria": "POTES E COPOS", "codigo": "1212", "descricao": "G315SF - 2000ML KIT PT/TP RED. PP GALVA C/20", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/g315sf-2000ml-kit-pote-e-tampa-redondo-pp-c20-galvanotek/" },
+{ "categoria": "POTES E COPOS", "codigo": "330", "descricao": "G695SF - POTE 30ML BRANCO PET PACOTE C/20", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/g695sf-pote-millenium-30ml-branco-com-tampa-pet-c20-galvanotek/" },
+{ "categoria": "POTES E COPOS", "codigo": "1107", "descricao": "KIT PT/TP REDONDO 750ML TOTALPLAST PP C/24", "embalagem": "PCT", "link": null },
+
+//TALHERES
+{ "categoria": "TALHERES", "codigo": "272", "descricao": "COLHER SOBREMESA GOLDENPLAST C/50", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/colher-sobremesa-c50-goldenplast/" },
+{ "categoria": "TALHERES", "codigo": "273", "descricao": "GARFO SOBREMESA GOLDENPLAST C/50", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/garfo-sobremesa-c50-goldenplast/" },
+{ "categoria": "TALHERES", "codigo": "4", "descricao": "KIT TALHER (GARFO+FACA) GOLDENPLAST C/50", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/kit-garfo-e-faca-embalado-c50-goldenplast/" },
+{ "categoria": "TALHERES", "codigo": "1413", "descricao": "MEXEDOR MINI COLHER 8 CM (LITTLE) GOLDENPLAST C/200", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/mexedor-mini-colher-8-cm-littlecoffe-c200-goldenplast/" },
+{ "categoria": "TALHERES", "codigo": "810", "descricao": "PA PEQUENA CRISTAL GOLDENPLAST C/200", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/pa-pequena-cristal-goldenplast-c200-goldenplast/" },
+{ "categoria": "TALHERES", "codigo": "156", "descricao": "PALITO PICOLE PONTA REDONDA - INOVEN C/50", "embalagem": "PCT", "link": null },
+{ "categoria": "TALHERES", "codigo": "101", "descricao": "PR-15 PRATO SOBREMESA BR 15CM TOTAL C/10", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/pr-15-prato-sobremesa-branco-15cm-c10-totalplast/" },
+{ "categoria": "TALHERES", "codigo": "432", "descricao": "CB-504 CANUDO FLEX. 200X4,8MM SACHE BIO C/500", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/cb-504-canudo-flexivel-200x48mm-sache-bio-c500-cropac/" },
+{ "categoria": "TALHERES", "codigo": "1060", "descricao": "CB-534 CANUDO MEXEDOR PR. SACHE BIO C/100", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/cb-534-canudo-preto-mexedor-sache-bio-c100-cropac/" },
+
+//LUVAS
+{ "categoria": "LUVAS", "codigo": "144", "descricao": "LUVA DESC PLASTICA L1 - INOVEN C/100", "embalagem": "PCT", "link": null },
+{ "categoria": "LUVAS", "codigo": "140", "descricao": "LUVA LATEX G - C/100", "embalagem": "PCT", "link": null },
+{ "categoria": "LUVAS", "codigo": "138", "descricao": "LUVA LATEX M - C/100", "embalagem": "PCT", "link": null },
+{ "categoria": "LUVAS", "codigo": "860", "descricao": "LUVA LATEX RANHURADA LONGA  EG DANNY", "embalagem": "PCT", "link": null },
+{ "categoria": "LUVAS", "codigo": "629", "descricao": "LUVA LATEX RANHURADA LONGA  G DANNY", "embalagem": "PCT", "link": null },
+{ "categoria": "LUVAS", "codigo": "143", "descricao": "LUVA NITRILICA PRETA S/PO G - C/100", "embalagem": "PCT", "link": null },
+{ "categoria": "LUVAS", "codigo": "141", "descricao": "LUVA NITRILICA PRETA S/PO M - C/100", "embalagem": "PCT", "link": null },
+
+//PAPEL
+{ "categoria": "PAPEL", "codigo": "680", "descricao": "CX COMBO GENERICA (20X11X9,5) C/100 (PL460)", "embalagem": "PCT", "link": null },
+{ "categoria": "PAPEL", "codigo": "305", "descricao": "LACRE DE SEGURANÇA VERM. 23X95 C/1.000 (GF)", "embalagem": "RL", "link": "https://fbfdistribuidora.com.br/produto/lacre-de-seguranca-vermelho-23x95-c1000-gforte/" },
+{ "categoria": "PAPEL", "codigo": "480", "descricao": "PAPEL ACOPLADO LANCHE IMP. C/PEL 30X38 C/500 (PL077)", "embalagem": "CX", "link": null },
+{ "categoria": "PAPEL", "codigo": "981", "descricao": "PAPEL TOALHA BOB CEL. VIRGEM 20X200 C/6 (BABY)", "embalagem": "FD", "link": "https://fbfdistribuidora.com.br/produto/papel-toalha-bobina-100-celulose-20x200mt-baby-c6/" },
+{ "categoria": "PAPEL", "codigo": "991", "descricao": "PRATO LAMINADO N7 34,5CM  C/10 (TT)", "embalagem": "PCT", "link": null },
+{ "categoria": "PAPEL", "codigo": "507", "descricao": "SACO MONO 1/2 KG (15X18) 30GR C/500 (SRP)", "embalagem": "PCT", "link": null },
+{ "categoria": "PAPEL", "codigo": "508", "descricao": "SACO MONO VIAGEM 2 (18X24) 30GR C/500 (SRP)", "embalagem": "PCT", "link": null },
+{ "categoria": "PAPEL", "codigo": "196", "descricao": "SACO SOS G (24X15,5X31) C/50 (PA613)", "embalagem": "PCT", "link": null },
+{ "categoria": "PAPEL", "codigo": "198", "descricao": "SACO SOS GG (30X20X36) C/50 (PA634)", "embalagem": "PCT", "link": null },
+
+//LIXOS DE SACOLAS
+{ "categoria": "LIXOS E SACOLAS", "codigo": "438", "descricao": "SACO DE LIXO 100 LTS REFOR. 5KG (M.18) ARF", "embalagem": "FD", "link": null },
+{ "categoria": "LIXOS E SACOLAS", "codigo": "436", "descricao": "SACO DE LIXO 60 LTS REFOR. 5KG (M.16) ARF", "embalagem": "FD", "link": "https://fbfdistribuidora.com.br/produto/saco-de-lixo-60-litros-reforcado-5kg/" },
+{ "categoria": "LIXOS E SACOLAS", "codigo": "905", "descricao": "SACO DE LIXO EASY 100L 58X106CM C/ALÇA 30 UND", "embalagem": "FD", "link": "https://fbfdistribuidora.com.br/produto/saco-de-lixo100l-58x106cm-com-alca-30-unidades-easybag/" },
+{ "categoria": "LIXOS E SACOLAS", "codigo": "904", "descricao": "SACO DE LIXO EASY 60L 72X85CM C/ALÇA 60 UND", "embalagem": "FD", "link": "https://fbfdistribuidora.com.br/produto/saco-de-lixo-60l-72x85cm-com-alca-60-unidades-easybag/" },
+{ "categoria": "LIXOS E SACOLAS", "codigo": "1034", "descricao": "SACOLA B1 40X50 EXTRUSAPACK 3,00KG (350)", "embalagem": "FD", "link": "https://fbfdistribuidora.com.br/produto/sacola-b1-40x50-300kg-350-unidades-estrusapack/" },
+{ "categoria": "LIXOS E SACOLAS", "codigo": "1035", "descricao": "SACOLA B1 45X60 EXTRUSAPACK 3,00KG (200)", "embalagem": "FD", "link": "https://fbfdistribuidora.com.br/produto/sacola-b1-45x60-300kg-200-unidades-estrusapack/" },
+{ "categoria": "LIXOS E SACOLAS", "codigo": "1308", "descricao": "SACOLA B1 50X70 EXTRUSAPACK 3,00KG (150)", "embalagem": "FD", "link": "https://fbfdistribuidora.com.br/produto/sacola-b1-50x70-300kg-150-unidades-estrusapack/" },
+{ "categoria": "LIXOS E SACOLAS", "codigo": "26", "descricao": "SACOLA PLAS. OTHYMO 25X35 CAIXA C/1.000", "embalagem": "CX", "link": null },
+
+//ACESSÓROS LIMPEZA
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "216", "descricao": "AVENTAL DE VINIL 120X70 TR C/FIVELA", "embalagem": "UND", "link": null },
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "283", "descricao": "LIMPA AZULEJO BASE PLASTICA 25CM (JRZ)", "embalagem": "UND", "link": null },
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "1152", "descricao": "PANO MULTIUSO CROSS 25CM X 40CM C/600 (240MTS)", "embalagem": "RL", "link": null },
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "233", "descricao": "PULVERIZADOR BORRIFADOR PEAD 500ML (CR)", "embalagem": "UND", "link": null },
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "167", "descricao": "SACO ALVEJADO 40X65 BRANCO C/5 (AF)", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/saco-alvejado-40x65-branco-com-5-unidades/" },
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "1013", "descricao": "SACO ALVEJADO BRANCO PREMIUM 47X70CM UND", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/saco-alvejado-branco-premium-47x70cm-unidade/" },
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "966", "descricao": "SACO XADREZ PRETO 47X70 PREMIUM UN (AF)", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/saco-xadrez-preto-47x70-premium-unidade/" },
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "1309", "descricao": "SACO XADREZ VERMELHO 47X70 PREMIUM UN (AF)", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/saco-xadrez-vermelho-47x70-premium-unidade/" },
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "136", "descricao": "TOUCA DESCARTAVEL TNT BRANCA C/100", "embalagem": "PCT", "link": null },
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "294", "descricao": "TOUCA NYLON REDE PRETA - INOVEN C/10", "embalagem": "PCT", "link": null },
+{ "categoria": "ACESSÓRIOS LIMPEZA", "codigo": "1191", "descricao": "TW2840 - TOALHA WIPER AZUL 78G/M2 C/88", "embalagem": "RL", "link": null },
+
+//PROTUDOS DE LIMPEZA
+{ "categoria": "PRODUTOS DE LIMPEZA", "codigo": "31", "descricao": "AGUA SANITARIA 2% (LIMP. CLORADO) 5LTS (MGD)", "embalagem": "GL", "link": "https://fbfdistribuidora.com.br/produto/agua-sanitaria-girassol-2-l2-5llimpador-clorado-mgd/" },
+{ "categoria": "PRODUTOS DE LIMPEZA", "codigo": "727", "descricao": "ALCOOL 70º LIQUIDO BACTERICIATA 1LT (CLARITY)", "embalagem": "CX", "link": "https://fbfdistribuidora.com.br/produto/alcool-liquido-1lt-70o-clarity/" },
+{ "categoria": "PRODUTOS DE LIMPEZA", "codigo": "1211", "descricao": "ASSEPTGEL PUMP ALOE VERA 420GR (START)", "embalagem": "FR", "link": "https://fbfdistribuidora.com.br/produto/alcool-gel-asseptgel-420gr-valvula-pump-start/" },
+{ "categoria": "PRODUTOS DE LIMPEZA", "codigo": "1052", "descricao": "BARRICA GEL ACENDEDOR SUPER CHAMA 10KG", "embalagem": "BRC", "link": "https://fbfdistribuidora.com.br/produto/barrica-gel-acendedor-super-chama-10kg/" },
+{ "categoria": "PRODUTOS DE LIMPEZA", "codigo": "39", "descricao": "DESINFETANTE USO GERAL CASA LIMPA 5 LTS (MGD)", "embalagem": "GL", "link": "https://fbfdistribuidora.com.br/produto/desinfetante-uso-geral-casa-limpa-5-litros-mgd/" },
+{ "categoria": "PRODUTOS DE LIMPEZA", "codigo": "38", "descricao": "DESINFETANTE USO GERAL LAVANDA 5 LTRS (MGD)", "embalagem": "GL", "link": "https://fbfdistribuidora.com.br/produto/desinfetante-uso-geral-lavanda-5-litros-mgd/" },
+{ "categoria": "PRODUTOS DE LIMPEZA", "codigo": "208", "descricao": "MAGICO - REMOVEDOR SUJEIRA PESADA 5L (START)", "embalagem": "GL", "link": "https://fbfdistribuidora.com.br/produto/removedor-de-sujeira-magico-5l-start/" },
+{ "categoria": "PRODUTOS DE LIMPEZA", "codigo": "78", "descricao": "SABAO EM PO 800GR YAN", "embalagem": "PCT", "link": "https://fbfdistribuidora.com.br/produto/sabao-em-po-800gr-yan/" },
+
+//MATERIAL DE ESCRITORIO
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "134", "descricao": "BOBINA BRANCA CUPOM FIS. 79X30MTS PDV C/30 (PRN)", "embalagem": "CX", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "1160", "descricao": "CADERNO CD 1MATERIA C/80FLS", "embalagem": "UND", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "1480", "descricao": "CANETA DETECTORA CEDULAS FALSAS", "embalagem": "UND", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "1158", "descricao": "CANETA AZUL TIPO BIC", "embalagem": "UND", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "834", "descricao": "ELASTICO DINHEIRO MAMUTH C/600", "embalagem": "PCT", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "812", "descricao": "GRAMPEADOR METAL 11.5CM 25 FLS", "embalagem": "CX", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "813", "descricao": "GRAMPO GALVANIZADO 26/6 C/5000", "embalagem": "CX", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "816", "descricao": "MARCA TEXTO AMARELO", "embalagem": "UND", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "1478", "descricao": "MARCA TEXTO ROSA", "embalagem": "UND", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "1475", "descricao": "MARCA TEXTO VERDE", "embalagem": "UND", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "223", "descricao": "PAPEL SULFITE C/500", "embalagem": "PCT", "link": null },
+{ "categoria": "MATERIAL DE ESCRITORIO", "codigo": "817", "descricao": "REGUA PLASTICA 30CM", "embalagem": "UND", "link": null }
+
+                ];
+
+                
+                // Load stores
+                lojas = [
+                    { codigo: "55", nome: "PRAIA DO SABUGO - PADRE MADUEIRA" },
+                    { codigo: "3351", nome: "PRAIA DO OLGA - GRANJA OLGA" },
+                ];
+
+
+                // Populate stores
+                const lojaSelect = document.getElementById("loja");
+                lojas.forEach(l => {
+                    const option = document.createElement("option");
+                    option.value = `${l.codigo} - ${l.nome}`;
+                    option.textContent = `${l.codigo} - ${l.nome}`;
+                    lojaSelect.appendChild(option);
+                });
+
+                render();
+            } catch (error) {
+                console.error("Erro ao inicializar:", error);
+                showToast("Erro ao carregar dados", "error");
+            }
+        }
+
+        // Render products
+        
+        function render() {
+            const termo = document.getElementById("busca").value.toLowerCase();
+            const lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            const hasItems = Object.values(qtd).some(v => v > 0);
+            if (hasItems && modo === "todos" && !termo) {
+                const clearBtn = document.createElement("button");
+                clearBtn.className = "clear-all-btn";
+                clearBtn.innerHTML = '<i class="bi bi-trash"></i> Limpar Todo o Pedido';
+                clearBtn.onclick = limparTudo;
+                lista.appendChild(clearBtn);
+            }
+
+            let cat = "", currentCatContent = null;
+
+            produtos.forEach(p => {
+                const q = qtd[p.codigo] || 0;
+                if (!p.descricao.toLowerCase().includes(termo) && !p.codigo.includes(termo)) return;
+                if (modo === "sel" && q === 0) return;
+
+                if (p.categoria !== cat) {
+                    cat = p.categoria;
+                    const isCollapsed = collapsedCats[cat] || false;
+                    const categoryDiv = document.createElement("div");
+                    categoryDiv.className = "category-badge" + (isCollapsed ? " collapsed" : "");
+                    categoryDiv.innerHTML = `<span><i class="bi bi-tag"></i> ${cat}</span><i class="bi bi-chevron-down chevron"></i>`;
+                    categoryDiv.onclick = () => toggleCat(p.categoria);
+                    lista.appendChild(categoryDiv);
+                    
+                    currentCatContent = document.createElement("div");
+                    currentCatContent.className = "category-content" + (isCollapsed ? " collapsed" : "");
+                    lista.appendChild(currentCatContent);
+                }
+
+                const itemDiv = document.createElement("div");
+                itemDiv.className = `product-item ${q > 0 ? "selected" : ""}`;
+                const linkHtml = p.link ? `<a href="${p.link}" target="_blank" class="view-link-btn"><i class="bi bi-eye"></i></a>` : "";
+
+                itemDiv.innerHTML = `
+                    <div class="product-info-wrapper">
+                        <div class="product-info">
+                            <p class="product-code">${p.codigo}</p>
+                            <p class="product-name">${p.descricao}</p>
+                        </div>
+                        ${linkHtml}
+                    </div>
+                    <div class="quantity-control">
+                        <button class="qty-btn minus" onclick="menos('${p.codigo}')">−</button>
+                        <div class="qty-display">${q}</div>
+                        <button class="qty-btn plus" onclick="mais('${p.codigo}')">+</button>
+                    </div>
+                `;
+                currentCatContent.appendChild(itemDiv);
+            });
+
+            if (lista.children.length === 0) {
+                lista.innerHTML = '<div class="empty-state"><i class="bi bi-search"></i><p>Nenhum produto encontrado</p></div>';
+            }
+            updateOrderReview();
+            updateFloatingCart();
+        }
+
+
+        // Update order review section
+        
+        function updateOrderReview() {
+            const items = produtos.filter(p => (qtd[p.codigo] || 0) > 0);
+            const orderReview = document.getElementById("orderReview");
+            if (items.length === 0) {
+                orderReview.style.display = "none";
+                updateFloatingCart();
+                return;
+            }
+            orderReview.style.display = "block";
+            const painel = document.getElementById("painel");
+            let totalVol = 0;
+            let html = items.map(p => {
+                totalVol += qtd[p.codigo];
+                return `
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <div class="order-item-code">${p.codigo}</div>
+                            <div class="order-item-desc">${p.descricao}</div>
+                            <div class="order-item-actions" style="background: var(--light-bg); padding: 0.2rem; border-radius: 6px; display: inline-flex; gap: 0.35rem;">
+                                <button class="qty-btn minus" style="width: 28px; height: 28px; font-size: 0.9rem;" onclick="menos(\'${p.codigo}\')">−</button>
+                                <span class="mx-2"><strong>${qtd[p.codigo]}</strong> ${p.embalagem}</span>
+                                <button class="qty-btn plus" style="width: 28px; height: 28px; font-size: 0.9rem;" onclick="mais(\'${p.codigo}\')">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            painel.innerHTML = html + `<div class="order-summary">Total: ${items.length} item(s) | Volumes: ${totalVol}</div>`;
+        }
+
+
+        // Quantity functions
+        function mais(c) {
+            qtd[c] = (qtd[c] || 0) + 1;
+            pulseCart();
+            saveState();
+            render();
+        }
+
+        function menos(c) {
+            if (qtd[c] > 0) {
+                qtd[c]--;
+                pulseCart();
+                saveState();
+                render();
+            }
+        }
+
+        function segurar(c) {
+            hold = setTimeout(() => {
+                qtd[c] = 0;
+                render();
+            }, 600);
+        }
+
+        function parar() {
+            clearTimeout(hold);
+        }
+
+        // Clear all
+        function limpar() {
+            if (confirm("Deseja limpar todos os itens?")) {
+                qtd = {};
+                render();
+                updateFloatingCart();
+                showToast("Pedido limpo com sucesso");
+            }
+        }
+
+        // Generate order number
+        function gerarNumero() {
+            const d = new Date();
+            return "PRE" + String(d.getDate()).padStart(2, "0") + String(d.getMonth() + 1).padStart(2, "0") + d.getFullYear().toString().slice(2) + "-" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
+        }
+
+        
+        
+        
+
+        let deliveryOption = false;
+
+        function setDeliveryOption(val) {
+            deliveryOption = val;
+            document.getElementById('optSim').classList.toggle('active', val);
+            document.getElementById('optNao').classList.toggle('active', !val);
+            document.getElementById('deliveryNotesArea').style.display = val ? 'block' : 'none';
+            if (val) document.getElementById('deliveryNotes').focus();
+        }
+
+        function openDeliveryModal() {
+            const comprador = document.getElementById("comprador");
+            if (!comprador.value.trim()) {
+                comprador.classList.add("error");
+                comprador.focus();
+                showToast("Por favor, informe seu nome", "error");
+                return;
+            }
+            comprador.classList.remove("error");
+            
+            document.getElementById("deliveryModal").style.display = "flex";
+            setDeliveryOption(false);
+        }
+
+        function closeDeliveryModal() {
+            document.getElementById("deliveryModal").style.display = "none";
+        }
+
+        function confirmAndSend() {
+            const msg = montar();
+            if (msg) {
+                window.open("https://wa.me/5515997094000?text=" + encodeURIComponent(msg));
+                showToast("Pedido enviado com sucesso!");
+                closeDeliveryModal();
+            }
+        }
+
+        
+        // Build message
+        function montar() {
+            const lojaSelect = document.getElementById("loja");
+            const comprador = document.getElementById("comprador").value.trim();
+            
+            if (!lojaSelect.value) {
+                showToast("Selecione uma loja", "error");
+                return null;
+            }
+            if (!comprador) {
+                showToast("Informe o nome do comprador", "error");
+                return null;
+            }
+
+            const numPedido = gerarNumero();
+            const dataHora = new Date().toLocaleString('pt-BR');
+
+            let msg = `*NOVO PEDIDO: ${lojaSelect.value}*\n`;
+            msg += `*Nº:* ${numPedido}
+`;
+            msg += `*COMPRADOR:* ${comprador}
+
+`;
+
+            let totalItens = 0;
+            let totalVolumes = 0;
+            let currentCat = "";
+
+            produtos.forEach(p => {
+                const q = qtd[p.codigo] || 0;
+                if (q > 0) {
+                    if (p.categoria !== currentCat) {
+                        currentCat = p.categoria;
+                        msg += `
+> *${currentCat.toUpperCase()}*
+`;
+                    }
+                    totalItens++;
+                    totalVolumes += q;
+                    msg += `- [${p.codigo}] *x ${q} (${p.embalagem})* ${p.descricao}
+`;
+                }
+            });
+
+            const extra = document.getElementById("extra").value;
+            if (extra) {
+                msg += `
+*OBSERVAÇÕES OU FALTAS:*
+${extra}
+`;
+            }
+
+            // Notas de entrega do questionário
+            if (deliveryOption) {
+                const deliveryNotes = document.getElementById("deliveryNotes").value.trim();
+                if (deliveryNotes) {
+                    msg += `
+*ENTREGA/LOCAL:*
+${deliveryNotes}
+`;
+                }
+            }
+
+            msg += `
+--------------------------
+`;
+            msg += `*RESUMO:*
+`;
+            msg += `*Total de Itens:* ${totalItens}
+`;
+            msg += `*Total de Volumes:* ${totalVolumes}
+
+`;
+            msg += `*Gerado em:* ${dataHora}`;
+
+            return msg;
+        }
+
+
+
+
+
+        // Send order
+        function enviar() {
+            const lojaSelect = document.getElementById("loja");
+            if (!lojaSelect.value) {
+                showToast("Selecione uma loja", "error");
+                return;
+            }
+
+            const msg = montar();
+            if (msg) {
+                window.open("https://wa.me/5515997094000?text=" + encodeURIComponent(msg));
+                showToast("Pedido enviado com sucesso!");
+            }
+        }
+
+        // Filter buttons
+        document.getElementById("btnTodos").addEventListener("click", function() {
+            modo = "todos";
+            document.getElementById("btnTodos").classList.add("active");
+            document.getElementById("btnSel").classList.remove("active");
+            render();
+        });
+
+        document.getElementById("btnSel").addEventListener("click", function() {
+            modo = "sel";
+            document.getElementById("btnSel").classList.add("active");
+            document.getElementById("btnTodos").classList.remove("active");
+            render();
+        });
+
+        document.getElementById("busca").addEventListener("input", function() {
+            const btnLimpar = document.getElementById("btnLimparBusca");
+            btnLimpar.style.display = this.value ? "flex" : "none";
+            render();
+        });
+
+        function limparBusca() {
+            document.getElementById("busca").value = "";
+            document.getElementById("btnLimparBusca").style.display = "none";
+            render();
+        }
+
+        // Update floating cart
+        function updateFloatingCart() {
+            const itemCount = Object.values(qtd).filter(v => v > 0).length;
+            const floatingCart = document.getElementById("floatingCart");
+            const cartBadge = document.getElementById("cartBadge");
+
+            if (itemCount === 0) {
+                floatingCart.classList.add("hidden");
+            } else {
+                floatingCart.classList.remove("hidden");
+                cartBadge.textContent = itemCount > 99 ? "99+" : itemCount;
+            }
+        }
+
+        // Scroll to order review
+        function scrollToReview() {
+            const orderReview = document.getElementById("orderReview");
+            if (orderReview && orderReview.style.display !== "none") {
+                orderReview.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }
+
+        // Toast notification
+        function showToast(message, type = "success") {
+            const toast = document.createElement("div");
+            toast.className = `toast-notification ${type === "error" ? "error" : ""}`;
+            toast.innerHTML = `
+                <i class="bi bi-${type === "error" ? "exclamation-circle" : "check-circle"}"></i>
+                ${message}
+            `;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+
+        function toggleCat(catName) {
+            collapsedCats[catName] = !collapsedCats[catName];
+            render();
+        }
+
+        function pulseCart() {
+            const cart = document.getElementById("floatingCart");
+            if (!cart) return;
+            cart.classList.remove("pulse");
+            void cart.offsetWidth;
+            cart.classList.add("pulse");
+        }
+
+        function saveState() {
+            localStorage.setItem('praias_cart', JSON.stringify(qtd));
+            localStorage.setItem('praias_buyer', document.getElementById('comprador').value);
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem('praias_cart');
+            if (saved) {
+                try {
+                    qtd = JSON.parse(saved);
+                    document.getElementById('comprador').value = localStorage.getItem('praias_buyer') || '';
+                } catch(e) { console.error(e); }
+            }
+        }
+
+        function limparTudo() {
+            if (confirm("Deseja realmente limpar todo o pedido?")) {
+                qtd = {};
+                saveState();
+                render();
+                showToast("Pedido limpo");
+            }
+        }
+
+        // Initialize on load
+        document.addEventListener("DOMContentLoaded", init);
+
+        // Update floating cart on page load
+        window.addEventListener("load", updateFloatingCart);
+    </script>
+
+    <!-- Delivery Questionnaire Modal -->
+    <div id="deliveryModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-title">Alguma observação quanto ao horário de recebimento ou local de entrega?</div>
+            <div class="modal-options">
+                <div class="modal-option" id="optNao" onclick="setDeliveryOption(false)">Não</div>
+                <div class="modal-option" id="optSim" onclick="setDeliveryOption(true)">Sim</div>
+            </div>
+            <div id="deliveryNotesArea" class="delivery-notes-area">
+                <textarea id="deliveryNotes" placeholder="Descreva aqui as observações de entrega..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline-secondary" onclick="closeDeliveryModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="confirmAndSend()">Finalizar e Enviar</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
